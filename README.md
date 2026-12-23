@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/hero.png" width="100%" alt="PreludeLM · Streaming Prefill for Qwen4">
+  <img src="assets/hero.svg" width="100%" alt="StreamSGL · Streaming Prefill for Qwen4">
 </p>
 
 <p align="center">
@@ -13,9 +13,9 @@
   <img alt="API OpenAI compatible" src="https://img.shields.io/badge/API-OpenAI_compatible-ffa14c?style=flat-square&amp;labelColor=0c2039">
 </p>
 
-# <img src="assets/mark.svg" width="32" alt=""> PreludeLM
+# <img src="assets/mark.svg" width="32" alt=""> StreamSGL
 
-**Start prefill as input arrives. Generate when you ask.** PreludeLM is a streaming inference framework for Qwen4. It moves prompt processing into the gaps between events, so the model can start answering shortly after you finish speaking, typing or capturing images.
+**Start prefill as input arrives. Generate when you ask.** StreamSGL is an independent streaming inference framework for Qwen4 built on [SGLang](https://github.com/sgl-project/sglang). It moves prompt processing into the gaps between events, so the model can start answering shortly after you finish speaking, typing or capturing images.
 
 | Input | What to send |
 |:--|:--|
@@ -27,17 +27,19 @@ On a single A800, a 15-second synthetic image stream cut **median wait for first
 
 ## 🚀 Quick start
 
+The [v0.3.0 release](https://github.com/strike20023/StreamSGL/releases/tag/v0.3.0) predates the rename. Install from this branch for the `streamsgl` package and CLI. [Migration notes](docs/runtime.md#migration)
+
 Use an active Python 3.12 environment with CUDA, a trusted local Qwen4-35B-A3B checkpoint and a **Qwen4-enabled SGLang build with native streaming sessions**. The [tested runtime](docs/runtime.md) uses a patched backend. The package supplies the launcher, gateway, scheduler and clients. Install only `openai` and `httpx` if someone already hosts the gateway for you.
 
 ```bash
-git clone https://github.com/strike20023/PreludeLM.git
-cd PreludeLM
+git clone https://github.com/strike20023/StreamSGL.git
+cd StreamSGL
 uv pip install -e '.[examples]'
-export PRELUDE_MODEL=/path/to/Qwen4-35B-A3B
-python -m preludelm --model "$PRELUDE_MODEL" --port 30000 --gpu 0 --mtp
+export STREAMSGL_MODEL=/path/to/Qwen4-35B-A3B
+python -m streamsgl --model "$STREAMSGL_MODEL" --port 30000 --gpu 0 --mtp
 ```
 
-For interactive chat, launch `python -m preludelm --model "$PRELUDE_MODEL" --shell` instead. The launcher supports one GPU per replica (`--tp 1`). Use `preludelm serve --help` for memory limits, MTP and port options.
+For interactive chat, launch `python -m streamsgl --model "$STREAMSGL_MODEL" --shell` instead. The launcher supports one GPU per replica (`--tp 1`). Use `streamsgl serve --help` for memory limits, MTP and port options.
 
 ### 💬 Use the OpenAI SDK
 
@@ -51,7 +53,7 @@ model = "Qwen4-35B-A3B"
 client = OpenAI(base_url=base, api_key="local", max_retries=0)
 reply = client.chat.completions.create(
     model=model,
-    messages=[{"role": "user", "content": "What is a prelude?"}],
+    messages=[{"role": "user", "content": "What is streaming prefill?"}],
     max_tokens=128,
 )
 print(reply.choices[0].message.content)
@@ -64,6 +66,7 @@ Keep the same client. Call **`POST /v1/pre-prefill`** once per new chunk. Each c
 ```python
 import httpx
 
+
 def append(text, previous=None):
     body = {"model": model, "messages": [{"role": "user", "content": text}]}
     if previous:
@@ -71,6 +74,7 @@ def append(text, previous=None):
     response = httpx.post(f"{base}/pre-prefill", json=body, timeout=180)
     response.raise_for_status()
     return response.json()
+
 
 first = append("The code for the red box is 8294.")
 second = append("The code for the blue box is 6317.", first)
@@ -89,13 +93,13 @@ for chunk in stream:
 
 Send only **new messages** with the latest ID. Each ID is single-use and expires after 90 seconds. See [HTTP reference](docs/api.md) for cancellation, supported options and errors. Try `python examples/stream.py` for a complete example, or pass files in arrival order.
 
-Use `preludelm generate --video clip.mp4 --native-video --frames 30 --fps 2` for a 15-second clip. The [HTTP example](examples/native_video.py) pre-fills pairs of sampled frames and uses the OpenAI SDK for the final question. The video processor matches whole-clip preprocessing on the tested samples. Repeated GPU session runs can produce different text.
+Use `streamsgl generate --video clip.mp4 --native-video --frames 30 --fps 2` for a 15-second clip. The [HTTP example](examples/native_video.py) pre-fills pairs of sampled frames and uses the OpenAI SDK for the final question. The video processor matches whole-clip preprocessing on the tested samples. Repeated GPU session runs can produce different text.
 
 ## 🧭 Architecture
 
 ![Inputs, prefix preparation and generation on one Qwen4 replica](assets/architecture.svg)
 
-PreludeLM renders the chat template and commits the stable prefix in multiples of four expanded tokens. The gateway checks how much KV state the worker reused on every append. The final call submits the remaining suffix, streams the answer and closes the session. The worker can use Qwen4's multi-token prediction head for decoding.
+StreamSGL renders the chat template and commits the stable prefix in multiples of four expanded tokens. The gateway checks how much KV state the worker reused on every append. The final call submits the remaining suffix, streams the answer and closes the session. The worker can use Qwen4's multi-token prediction head for decoding.
 
 ## 📊 Experiments
 
@@ -116,10 +120,10 @@ Both paths used the native session API, Qwen4-35B-A3B BF16, one A800 80 GB, 3-st
 **Already have the whole prompt?** Submit it once. In the [unpaced text control](benchmarks/tokens.json), serial chunking raised median total time from 323 ms to 1,495 ms. Overlap with input collection is what makes prefill useful here.
 
 ```bash
-preludelm warmup --width 1280 --height 720 --frames 30
-preludelm bench --width 1280 --height 720 --frames 30 --fps 2 --windows 4 \
+streamsgl warmup --width 1280 --height 720 --frames 30
+streamsgl bench --width 1280 --height 720 --frames 30 --fps 2 --windows 4 \
   --max-new-tokens 64 --policy priority --out results/720p
-preludelm verify results/720p/priority --baseline results/720p/full
+streamsgl verify results/720p/priority --baseline results/720p/full
 ```
 
 ## 🧰 Resources
@@ -130,4 +134,4 @@ Launch and chat conventions follow [mini-sglang](https://github.com/sgl-project/
 
 ## 📄 License
 
-PreludeLM is distributed under the [Apache License 2.0](LICENSE). Model weights and external dependencies retain their own licenses.
+StreamSGL is distributed under the [Apache License 2.0](LICENSE). Model weights and external dependencies retain their own licenses.

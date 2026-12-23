@@ -2,18 +2,17 @@
 
 import itertools
 import math
-import os
 
-from .config import Task
+from .config import Task, setting
 
 
 def tokenizer(model=None):
     from transformers import AutoTokenizer
 
-    model = model or os.getenv("PRELUDE_MODEL")
+    model = model or setting("MODEL")
     if not model:
         raise ValueError(
-            "Set PRELUDE_MODEL or pass --model pointing to a trusted local Qwen4 checkpoint"
+            "Set STREAMSGL_MODEL or pass --model pointing to a trusted local Qwen4 checkpoint"
         )
     return AutoTokenizer.from_pretrained(
         model, trust_remote_code=True, local_files_only=True

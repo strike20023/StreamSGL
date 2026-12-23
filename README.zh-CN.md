@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/hero.png" width="100%" alt="PreludeLM · Streaming Prefill for Qwen4">
+  <img src="assets/hero.svg" width="100%" alt="StreamSGL · Streaming Prefill for Qwen4">
 </p>
 
 <p align="center">
@@ -13,9 +13,9 @@
   <img alt="API OpenAI compatible" src="https://img.shields.io/badge/API-OpenAI_compatible-ffa14c?style=flat-square&amp;labelColor=0c2039">
 </p>
 
-# <img src="assets/mark.svg" width="32" alt=""> PreludeLM · 序曲
+# <img src="assets/mark.svg" width="32" alt=""> StreamSGL
 
-**输入一段，预填一段。等你提问，再开始生成。** PreludeLM 是面向 Qwen4 的流式推理框架。它利用两次输入之间的空档处理已有内容，让说话、打字或采集画面的过程与模型预填同时进行。
+**输入一段，预填一段。等你提问，再开始生成。** StreamSGL 是基于 [SGLang](https://github.com/sgl-project/sglang) 开发的独立流式推理框架，目前支持 Qwen4。它利用两次输入之间的空档处理已有内容，让说话、打字或采集画面的过程与模型预填同时进行。
 
 | 输入 | 接入方式 |
 |:--|:--|
@@ -27,17 +27,19 @@
 
 ## 🚀 快速开始
 
-在已配置 CUDA 和推理后端的 Python 3.12 环境中运行。服务端需要可信的本地 Qwen4-35B-A3B 权重，以及**支持 Qwen4 和原生流式会话的 SGLang**。[实测环境](docs/runtime.md)使用打过补丁的后端。PreludeLM 提供启动器、HTTP 网关、调度器和客户端。若已有可用的网关，客户端只需安装 `openai` 和 `httpx`。
+[v0.3.0](https://github.com/strike20023/StreamSGL/releases/tag/v0.3.0) 发布于更名前。请从本分支安装，使用新的 Python 包名与命令名 `streamsgl`。[迁移说明](docs/runtime.md#migration)
+
+在已配置 CUDA 和推理后端的 Python 3.12 环境中运行。服务端需要可信的本地 Qwen4-35B-A3B 权重，以及**支持 Qwen4 和原生流式会话的 SGLang**。[实测环境](docs/runtime.md)使用打过补丁的后端。StreamSGL 提供启动器、HTTP 网关、调度器和客户端。若已有可用的网关，客户端只需安装 `openai` 和 `httpx`。
 
 ```bash
-git clone https://github.com/strike20023/PreludeLM.git
-cd PreludeLM
+git clone https://github.com/strike20023/StreamSGL.git
+cd StreamSGL
 uv pip install -e '.[examples]'
-export PRELUDE_MODEL=/path/to/Qwen4-35B-A3B
-python -m preludelm --model "$PRELUDE_MODEL" --port 30000 --gpu 0 --mtp
+export STREAMSGL_MODEL=/path/to/Qwen4-35B-A3B
+python -m streamsgl --model "$STREAMSGL_MODEL" --port 30000 --gpu 0 --mtp
 ```
 
-交互式对话可改用 `python -m preludelm --model "$PRELUDE_MODEL" --shell` 启动。目前每个副本使用一张 GPU（`--tp 1`）。用 `preludelm serve --help` 查看显存、MTP 和端口选项。
+交互式对话可改用 `python -m streamsgl --model "$STREAMSGL_MODEL" --shell` 启动。目前每个副本使用一张 GPU（`--tp 1`）。用 `streamsgl serve --help` 查看显存、MTP 和端口选项。
 
 ### 💬 直接使用 OpenAI SDK
 
@@ -51,7 +53,7 @@ model = "Qwen4-35B-A3B"
 client = OpenAI(base_url=base, api_key="local", max_retries=0)
 reply = client.chat.completions.create(
     model=model,
-    messages=[{"role": "user", "content": "什么是序曲？"}],
+    messages=[{"role": "user", "content": "什么是流式预填充？"}],
     max_tokens=128,
 )
 print(reply.choices[0].message.content)
@@ -64,6 +66,7 @@ print(reply.choices[0].message.content)
 ```python
 import httpx
 
+
 def append(text, previous=None):
     body = {"model": model, "messages": [{"role": "user", "content": text}]}
     if previous:
@@ -71,6 +74,7 @@ def append(text, previous=None):
     response = httpx.post(f"{base}/pre-prefill", json=body, timeout=180)
     response.raise_for_status()
     return response.json()
+
 
 first = append("红色盒子的编号是 8294。")
 second = append("蓝色盒子的编号是 6317。", first)
@@ -89,13 +93,13 @@ for chunk in stream:
 
 每次只传**新增消息**和最新 ID。每个 ID 只能使用一次，90 秒后过期。[HTTP 接口说明](docs/api.md)列出了取消方式、支持的参数和错误处理。运行 `python examples/stream.py` 可体验完整流程，也可按到达顺序传入文件。
 
-用 `preludelm generate --video clip.mp4 --native-video --frames 30 --fps 2` 处理 15 秒视频。[HTTP 示例](examples/native_video.py)演示如何按双帧预填，最后用 OpenAI SDK 提问。 测试样本的分块预处理结果与整段视频一致。GPU 流式会话重复运行时，生成文本可能变化。
+用 `streamsgl generate --video clip.mp4 --native-video --frames 30 --fps 2` 处理 15 秒视频。[HTTP 示例](examples/native_video.py)演示如何按双帧预填，最后用 OpenAI SDK 提问。 测试样本的分块预处理结果与整段视频一致。GPU 流式会话重复运行时，生成文本可能变化。
 
 ## 🧭 架构
 
 ![三类输入共享一条预填与生成路径](assets/architecture-zh.svg)
 
-PreludeLM 渲染对话模板，把已经确定的前缀按展开后每 4 个 token 对齐提交。每次追加，网关都会核对后端实际复用的 KV 缓存长度。最终请求补齐剩余内容，流式返回答案并释放会话。解码阶段可启用 Qwen4 的多 token 预测（MTP）。
+StreamSGL 渲染对话模板，把已经确定的前缀按展开后每 4 个 token 对齐提交。每次追加，网关都会核对后端实际复用的 KV 缓存长度。最终请求补齐剩余内容，流式返回答案并释放会话。解码阶段可启用 Qwen4 的多 token 预测（MTP）。
 
 ## 📊 实验对比
 
@@ -116,10 +120,10 @@ PreludeLM 渲染对话模板，把已经确定的前缀按展开后每 4 个 tok
 **内容已经全部到齐时，建议一次提交。** [无间隔文本对照](benchmarks/tokens.json)中，分块串行提交让总耗时中位数从 323 毫秒升至 1,495 毫秒。输入陆续到来时，才能利用采集间隔消化预填开销。
 
 ```bash
-preludelm warmup --width 1280 --height 720 --frames 30
-preludelm bench --width 1280 --height 720 --frames 30 --fps 2 --windows 4 \
+streamsgl warmup --width 1280 --height 720 --frames 30
+streamsgl bench --width 1280 --height 720 --frames 30 --fps 2 --windows 4 \
   --max-new-tokens 64 --policy priority --out results/720p
-preludelm verify results/720p/priority --baseline results/720p/full
+streamsgl verify results/720p/priority --baseline results/720p/full
 ```
 
 ## 🧰 开发指南
@@ -130,4 +134,4 @@ preludelm verify results/720p/priority --baseline results/720p/full
 
 ## 📄 许可证
 
-PreludeLM 采用 [Apache License 2.0](LICENSE)。模型权重和外部依赖沿用各自的许可证。
+StreamSGL 采用 [Apache License 2.0](LICENSE)。模型权重和外部依赖沿用各自的许可证。

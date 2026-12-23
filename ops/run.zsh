@@ -7,4 +7,4 @@ if [[ "${1:-}" == serve ]]; then
 fi
 export CUDA_VISIBLE_DEVICES=""
 export TRANSFORMERS_VERBOSITY=error
-exec "$PRELUDE_PYTHON" -u -m preludelm "$@"
+exec "$STREAMSGL_PYTHON" -u -m streamsgl "$@"

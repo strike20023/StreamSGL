@@ -4,10 +4,10 @@ from threading import Event
 from time import monotonic
 from unittest.mock import Mock, patch
 
-from preludelm.live import LiveStream
-from preludelm.qwen4 import aligned, check_prefix
-from preludelm.verify import verify
-from preludelm.window import Window, choose_batch
+from streamsgl.live import LiveStream
+from streamsgl.qwen4 import aligned, check_prefix
+from streamsgl.verify import verify
+from streamsgl.window import Window, choose_batch
 
 SAMPLE = "the blue box moves right"
 
@@ -62,7 +62,7 @@ class Runner:
 
 class StreamTest(unittest.TestCase):
     def setUp(self):
-        self.vis = patch("preludelm.qwen4.visual_tokens", return_value=1)
+        self.vis = patch("streamsgl.qwen4.visual_tokens", return_value=1)
         self.vis.start()
         self.addCleanup(self.vis.stop)
 
@@ -195,7 +195,7 @@ class StreamTest(unittest.TestCase):
 
 class FrameworkTest(unittest.TestCase):
     def test_arbitrary_token_chunks(self):
-        from preludelm import SamplingParams, Session
+        from streamsgl import SamplingParams, Session
 
         e = Runner()
         with Session(engine=e, sampling=SamplingParams(max_new_tokens=17)) as s:
@@ -215,7 +215,7 @@ class FrameworkTest(unittest.TestCase):
         self.assertTrue(e.closed)
 
     def test_session_error(self):
-        from preludelm import Session
+        from streamsgl import Session
 
         e = Runner(fail=True)
         with Session(engine=e) as s:
@@ -228,14 +228,14 @@ class FrameworkTest(unittest.TestCase):
         self.assertTrue(e.closed)
 
     def test_task_hook(self):
-        from preludelm import SamplingParams, Task
+        from streamsgl import SamplingParams, Task
 
         e = Runner()
         t = Tokens()
         render = Mock(side_effect=t.apply_chat_template)
         t.apply_chat_template = render
         with (
-            patch("preludelm.qwen4.visual_tokens", return_value=1),
+            patch("streamsgl.qwen4.visual_tokens", return_value=1),
             LiveStream(
                 t,
                 engine_factory=lambda: e,
@@ -257,7 +257,7 @@ class FrameworkTest(unittest.TestCase):
             self.assertEqual(messages[1]["content"][0]["text"], "Count vehicles")
 
     def test_generation_settings(self):
-        from preludelm import SamplingParams
+        from streamsgl import SamplingParams
 
         for invalid in (
             {"max_new_tokens": -1},

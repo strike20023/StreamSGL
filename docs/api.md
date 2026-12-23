@@ -62,7 +62,7 @@ With an ID, generation supports `model`, `messages`, `stream`, `temperature`, `t
 Send confirmed transcript segments as ordinary text. To pass WAV or MP3 parts, start a separate loopback transcription service, then supply its full URL and model name at launch.
 
 ```bash
-python -m preludelm --model "$PRELUDE_MODEL" --gpu 0 --mtp \
+python -m streamsgl --model "$STREAMSGL_MODEL" --gpu 0 --mtp \
   --asr-url http://127.0.0.1:7000/v1/audio/transcriptions --asr-model local-asr
 
 # In a second terminal, with your own files

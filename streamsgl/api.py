@@ -219,7 +219,7 @@ def make_app(
                     await task
                 await store.expire(True)
 
-    app = FastAPI(title="PreludeLM", lifespan=lifespan)
+    app = FastAPI(title="StreamSGL", lifespan=lifespan)
     app.state.store = store
 
     async def transcribe(raw, fmt):

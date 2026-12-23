@@ -1,7 +1,7 @@
 [project]
-name = "preludelm"
+name = "streamsgl"
 version = "0.4.0.dev0"
-description = "Streaming prefill for Qwen4 with OpenAI-compatible serving"
+description = "Streaming prefill for Qwen4 on SGLang with OpenAI-compatible serving"
 readme = "README.md"
 license = "Apache-2.0"
 license-files = ["LICENSE"]
@@ -15,18 +15,18 @@ examples = ["openai>=1.50"]
 target-version = "py312"
 
 [project.scripts]
-preludelm = "preludelm.cli:main"
+streamsgl = "streamsgl.cli:main"
 
 [build-system]
 requires = ["setuptools>=77.0.3"]
 build-backend = "setuptools.build_meta"
 
 [tool.setuptools]
-packages = ["preludelm", "preludelm.sglang_plugin"]
+packages = ["streamsgl", "streamsgl.sglang_plugin"]
 
 [tool.ruff.lint.flake8-bugbear]
-extend-immutable-calls = ["preludelm.config.SamplingParams", "preludelm.config.Task"]
+extend-immutable-calls = ["streamsgl.config.SamplingParams", "streamsgl.config.Task"]
 
 [project.urls]
-Repository = "https://github.com/strike20023/PreludeLM"
-Documentation = "https://github.com/strike20023/PreludeLM/tree/main/docs"
+Repository = "https://github.com/strike20023/StreamSGL"
+Documentation = "https://github.com/strike20023/StreamSGL/tree/main/docs"

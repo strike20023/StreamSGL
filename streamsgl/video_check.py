@@ -2,13 +2,13 @@
 
 import argparse
 import json
-import os
 
 import torch
 from sglang.srt.multimodal.mrope_rope_index import get_rope_index
 from torchvision.transforms.functional import pil_to_tensor
 from transformers import AutoProcessor
 
+from .config import setting
 from .sglang_plugin.processor import encode_batch
 from .video import VideoBatch, open_jpeg, video_plan, video_prompt
 from .warmup import cards
@@ -93,7 +93,7 @@ def check(processor, width, height, n, step):
 
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("--model", default=os.environ.get("PRELUDE_MODEL"))
+    cli.add_argument("--model", default=setting("MODEL"))
     args = cli.parse_args()
     processor = AutoProcessor.from_pretrained(
         args.model, trust_remote_code=True, local_files_only=True

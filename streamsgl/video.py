@@ -98,6 +98,7 @@ class VideoBatch:
     frames: list[str]
     total: int
 
+    # Retain the v1 wire marker for existing native workers.
     MARKER = "preludelm-video-v1:"
 
     def payload(self):

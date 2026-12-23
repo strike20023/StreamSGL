@@ -10,10 +10,10 @@ from unittest.mock import Mock
 import httpx
 from fastapi.testclient import TestClient
 
-from preludelm import NativeVideoStream
-from preludelm.api import MODEL, make_app
-from preludelm.video import VideoBatch, video_plan, video_size
-from preludelm.warmup import cards
+from streamsgl import NativeVideoStream
+from streamsgl.api import MODEL, make_app
+from streamsgl.video import VideoBatch, video_plan, video_size
+from streamsgl.warmup import cards
 
 
 class Tokens:

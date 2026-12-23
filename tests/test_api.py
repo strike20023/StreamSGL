@@ -6,7 +6,7 @@ import unittest
 import httpx
 from fastapi.testclient import TestClient
 
-from preludelm.api import MODEL, make_app
+from streamsgl.api import MODEL, make_app
 
 PRE = "/v1/pre-prefill"
 CHAT = "/v1/chat/completions"

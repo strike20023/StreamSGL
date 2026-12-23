@@ -145,9 +145,9 @@ def main(benchmark=False):
         help="Pair sampled frames as Qwen4 video. Numeric policy counts temporal patches.",
     )
     p.add_argument(
-        "--model", help="Trusted local checkpoint for tokenization (PRELUDE_MODEL)"
+        "--model", help="Trusted local checkpoint for tokenization (STREAMSGL_MODEL)"
     )
-    p.add_argument("--endpoint", help="SGLang native endpoint (PRELUDE_ENDPOINT)")
+    p.add_argument("--endpoint", help="SGLang native endpoint (STREAMSGL_ENDPOINT)")
     p.add_argument("--offset", type=float, default=0)
     p.add_argument("--windows", type=int, default=3 if benchmark else 1)
     p.add_argument("--frames", type=int, default=8)

@@ -1,23 +1,26 @@
 # 🧰 Native Python API
 
-Set `PRELUDE_MODEL` to the trusted local checkpoint and `PRELUDE_ENDPOINT=http://127.0.0.1:18794` for the native session endpoint. For OpenAI clients use [the HTTP API](api.md) on port 30000.
+Set `STREAMSGL_MODEL` to the trusted local checkpoint and `STREAMSGL_ENDPOINT=http://127.0.0.1:18794` for the native session endpoint. For OpenAI clients use [the HTTP API](api.md) on port 30000.
 
 ### Token streams
 
 Pass already tokenized IDs in arrival order. Reserve a nonempty suffix for the transition to decode. In this example the prompt is split locally to illustrate the API.
 
 ```python
-from preludelm import SamplingParams, Session
-from preludelm.qwen4 import tokenizer
+from streamsgl import SamplingParams, Session
+from streamsgl.qwen4 import tokenizer
 
 tok = tokenizer()
 ids = tok.apply_chat_template(
     [{"role": "user", "content": "Explain prefix caching in one sentence."}],
-    tokenize=True, add_generation_prompt=True, enable_thinking=False, return_dict=False,
+    tokenize=True,
+    add_generation_prompt=True,
+    enable_thinking=False,
+    return_dict=False,
 )
 with Session(sampling=SamplingParams(max_new_tokens=64)) as session:
     for i in range(0, len(ids) - 1, 8):
-        session.prefill(ids[i:min(i + 8, len(ids) - 1)])
+        session.prefill(ids[i : min(i + 8, len(ids) - 1)])
     print(session.generate(ids[-1:]))
 ```
 
@@ -27,8 +30,8 @@ with Session(sampling=SamplingParams(max_new_tokens=64)) as session:
 
 ```python
 from time import monotonic, sleep
-from preludelm import LiveStream, Task
-from preludelm.warmup import cards
+from streamsgl import LiveStream, Task
+from streamsgl.warmup import cards
 
 task = Task(prompt="Describe the object's motion in one sentence.")
 with LiveStream.from_pretrained(task=task, policy="1") as stream:
@@ -50,8 +53,8 @@ Use `NativeVideoStream` to feed **one video** per window. The Python producer su
 
 ```python
 from time import monotonic, sleep
-from preludelm import NativeVideoStream, Task
-from preludelm.warmup import cards
+from streamsgl import NativeVideoStream, Task
+from streamsgl.warmup import cards
 
 times = [0.0, 0.5, 1.0, 1.5, 2.0]
 task = Task(prompt="Which direction is the rectangle moving?")

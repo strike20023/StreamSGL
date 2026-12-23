@@ -1,11 +1,11 @@
-# 📊 Benchmarking PreludeLM
+# 📊 Benchmarking StreamSGL
 
 Start one Qwen4 replica and configure the client as in the [quick start](../README.md). Both benchmarks exercise real model inference. No dataset, application parser or application-specific prompt is required.
 
 ## 📝 Token streams
 
 ```bash
-preludelm bench-tokens --chunk-size 512 --requests 3 --repeat 256 --max-new-tokens 16
+streamsgl bench-tokens --chunk-size 512 --requests 3 --repeat 256 --max-new-tokens 16
 ```
 
 The driver tokenizes one synthetic text prompt. It warms both modes once and alternates their order across repetitions. The full request submits all IDs at once. The stream sends chunks without waiting between them and reserves a suffix for generation. The backend must report zero prefix reuse in the full request and exact reuse of the aligned prefix in the stream.
@@ -22,10 +22,10 @@ The following [medians](tokens.json) are from one A800 80 GB PCIe, Qwen4-35B-A3B
 ## 🖼️ Paced frame streams
 
 ```bash
-preludelm warmup --width 640 --height 352 --frames 8
-preludelm bench --width 640 --height 352 --frames 8 --fps 2 --windows 3 \
+streamsgl warmup --width 640 --height 352 --frames 8
+streamsgl bench --width 640 --height 352 --frames 8 --fps 2 --windows 3 \
   --max-new-tokens 64 --policy priority --out results/demo
-preludelm verify results/demo/priority --baseline results/demo/full
+streamsgl verify results/demo/priority --baseline results/demo/full
 ```
 
 The benchmark replays a generated moving rectangle at the requested rate, first with full prefill and then with incremental prefill. Each window has an independent session. The full path waits for the scheduled boundary. The streaming path can prefill released frames but cannot generate until that same boundary. Both paths use identical templates, frame data, timestamps and sampling settings. `verify` rejects gaps, early submission, cache misses, recomputation, fallback and unmatched input fingerprints.
@@ -40,10 +40,10 @@ Same hardware and runtime as above. Three paired windows, four seconds per windo
 ### 15-second capture at 720p
 
 ```bash
-preludelm warmup --width 1280 --height 720 --frames 30
-preludelm bench --width 1280 --height 720 --frames 30 --fps 2 --windows 4 \
+streamsgl warmup --width 1280 --height 720 --frames 30
+streamsgl bench --width 1280 --height 720 --frames 30 --fps 2 --windows 4 \
   --max-new-tokens 64 --policy priority --out results/720p
-preludelm verify results/720p/priority --baseline results/720p/full
+streamsgl verify results/720p/priority --baseline results/720p/full
 ```
 
 ![15-second experiment](../assets/benchmark.svg)
@@ -60,9 +60,9 @@ Four paired windows. P95 equals the maximum for each mode. The last image arrive
 ### Other workloads
 
 ```bash
-preludelm bench --video clip.mp4 --frames 16 --windows 4 --fps 2 \
+streamsgl bench --video clip.mp4 --frames 16 --windows 4 --fps 2 \
   --prompt "Describe the camera movement." --policy 1 --out results/video
-preludelm verify results/video/1 --baseline results/video/full
+streamsgl verify results/video/1 --baseline results/video/full
 ```
 
 Use a fresh output directory for each experiment. Choose a constant-rate clip long enough for all windows. The frame rate is a target and the actual interval follows the nearest integer frame stride. Set `--policy 1` for per-frame submission, another positive integer for fixed-size batches, `adaptive` for deadline-aware batching, or `priority` to defer competing prefill while the preceding window decodes. For stable comparisons, hold the model, shape, token budget, hardware and warmup constant.
@@ -77,12 +77,12 @@ Use a fresh output directory for each experiment. Choose a constant-rate clip lo
 ## 🎞️ Native video prefill
 
 ```bash
-preludelm video-check
-preludelm warmup --native-video --width 1280 --height 720 --frames 30
-preludelm bench --native-video --width 1280 --height 720 --frames 30 --fps 2 --windows 4 \
+streamsgl video-check
+streamsgl warmup --native-video --width 1280 --height 720 --frames 30
+streamsgl bench --native-video --width 1280 --height 720 --frames 30 --fps 2 --windows 4 \
   --max-new-tokens 64 --policy priority --out results/video30
-preludelm verify results/video30/priority --baseline results/video30/full
-preludelm audit --native-video
+streamsgl verify results/video30/priority --baseline results/video30/full
+streamsgl audit --native-video
 ```
 
 [Native video results](native-video-720p.json) use the same synthetic JPEG sequence, 2 fps, BF16, 3-step MTP, 64 output tokens and A800 80 GB setup as the [earlier image experiment](frames-720p.json). Each row measures four windows. The native full path processes all 30 sampled frames in one request at the boundary. The streaming path sends complete temporal patches as pairs arrive.
@@ -103,7 +103,7 @@ The image and video rows are separate runs and represent different model inputs.
 `video-check` uses the checkpoint's whole-clip processor as the CPU reference. `audit --native-video` tests forward and reverse order on six codes, each covering a full pair. To compare next-token distributions for your own clip, run the command below. Batch 0 submits the complete prompt, the largest batch prefills all visual patches together, and smaller batches divide them across appends. The time labels and source samples stay fixed.
 
 ```bash
-preludelm audit --native-video --video clip.mp4 --offset 0 --frames 8
+streamsgl audit --native-video --video clip.mp4 --offset 0 --frames 8
 ```
 
 On an 8-frame sample from a synthetic 30000/1001 fps MP4, the first audit matched the highest-probability token at all three offsets. Repeating the audit changed the first token for the single-pair schedule. With fixed inputs and greedy decoding, three single-request runs started with “Based”. Four single-pair session runs started with “Based” once and “The” three times. The processor checks were exact. The source of the variation in the session runs is unresolved. Use `--policy full --native-video` for the single-request reference when testing output sensitivity.

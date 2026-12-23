@@ -1,4 +1,4 @@
-"""PreludeLM · Qwen4 streaming prefill inference."""
+"""StreamSGL · Qwen4 streaming prefill inference."""
 
 import argparse
 import sys
@@ -33,9 +33,9 @@ def main():
         "positions": ("positions", "Check Qwen4 image processing and M-RoPE on CPU"),
     }
     p = argparse.ArgumentParser(
-        prog="preludelm",
+        prog="streamsgl",
         description=__doc__,
-        epilog="Start a server with python -m preludelm --model PATH [--port 30000] [--mtp]. See preludelm serve --help for all flags.",
+        epilog="Start a server with python -m streamsgl --model PATH [--port 30000] [--mtp]. See streamsgl serve --help for all flags.",
     )
     sub = p.add_subparsers(dest="command", required=True)
     for name, (_, desc) in commands.items():
@@ -43,7 +43,7 @@ def main():
     args = p.parse_args(sys.argv[1:2])
     module = commands[args.command][0]
     sys.argv = [f"{p.prog} {args.command}", *sys.argv[2:]]
-    entry = import_module("preludelm." + module)
+    entry = import_module("streamsgl." + module)
     if module == "replay":
         entry.main(benchmark=args.command == "bench")
     else:

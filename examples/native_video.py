@@ -5,7 +5,7 @@ from time import sleep
 import httpx
 from openai import OpenAI
 
-from preludelm.warmup import cards
+from streamsgl.warmup import cards
 
 BASE = "http://127.0.0.1:30000/v1"
 MODEL = "Qwen4-35B-A3B"

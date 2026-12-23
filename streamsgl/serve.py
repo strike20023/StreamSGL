@@ -9,6 +9,8 @@ import sys
 import time
 from pathlib import Path
 
+from .config import setting
+
 
 def get_args():
     p = argparse.ArgumentParser(description=__doc__)
@@ -20,7 +22,7 @@ def get_args():
     p.add_argument(
         "--engine-port",
         type=int,
-        default=int(os.getenv("PRELUDE_ENGINE_PORT", "18794")),
+        default=int(setting("ENGINE_PORT", "18794")),
     )
     p.add_argument("--tp", type=int, choices=[1], default=1)
     p.add_argument(
@@ -180,7 +182,7 @@ def main():
             sock.bind(("127.0.0.1", port))
     os.environ["CUDA_VISIBLE_DEVICES"] = uuid
     os.environ.setdefault(
-        "SGLANG_EXTERNAL_MM_PROCESSOR_PACKAGE", "preludelm.sglang_plugin"
+        "SGLANG_EXTERNAL_MM_PROCESSOR_PACKAGE", "streamsgl.sglang_plugin"
     )
     os.environ.setdefault("PYTORCH_CUDA_ALLOC_CONF", "expandable_segments:True")
     os.umask(0o077)

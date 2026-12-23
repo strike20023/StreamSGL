@@ -6,13 +6,13 @@ import functools
 import io
 import json
 import operator
-import os
 from types import SimpleNamespace
 
 import torch
 from PIL import Image
 from transformers import AutoProcessor
 
+from .config import setting
 from .media import jpeg, samples
 from .qwen4 import aligned, plan
 
@@ -20,9 +20,10 @@ from .qwen4 import aligned, plan
 def verify(path, offset, count):
     from sglang.srt.multimodal.processors.qwen_vl import QwenVLImageProcessor
 
-    proc = AutoProcessor.from_pretrained(
-        os.environ["PRELUDE_MODEL"], trust_remote_code=True
-    )
+    model = setting("MODEL")
+    if not model:
+        raise ValueError("Set STREAMSGL_MODEL to a trusted local checkpoint")
+    proc = AutoProcessor.from_pretrained(model, trust_remote_code=True)
     t = proc.tokenizer
     frames = list(samples(path, offset, count))
     parts = plan(t, [ts for ts, _, _ in frames])

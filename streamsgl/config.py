@@ -1,8 +1,14 @@
 """User-controlled inference settings. Tasks have no dependency on the transport."""
 
+import os
 from collections.abc import Callable, Sequence
 from dataclasses import dataclass
 from typing import Any
+
+
+def setting(name: str, default: str | None = None) -> str | None:
+    """Use the old environment prefix only when the new value is unset."""
+    return os.getenv(f"STREAMSGL_{name}") or os.getenv(f"PRELUDE_{name}") or default
 
 
 def _text(text, times):

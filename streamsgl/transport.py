@@ -1,13 +1,12 @@
 """Single-owner, ordered SGLang streaming sessions. No image/text logging."""
 
 import json
-import os
 import time
 from contextlib import contextmanager
 
 import requests
 
-from .config import SamplingParams
+from .config import SamplingParams, setting
 from .video import VideoBatch
 
 
@@ -16,8 +15,8 @@ class Engine:
         self.sampling = sampling or SamplingParams()
         self.url = (
             endpoint
-            or os.getenv("PRELUDE_ENDPOINT")
-            or f"http://127.0.0.1:{int(os.environ.get('PRELUDE_ENGINE_PORT', '18794'))}"
+            or setting("ENDPOINT")
+            or f"http://127.0.0.1:{int(setting('ENGINE_PORT', '18794'))}"
         ).rstrip("/")
         self.client = requests.Session()
         self.client.trust_env = False

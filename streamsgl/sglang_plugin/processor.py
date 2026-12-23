@@ -11,7 +11,7 @@ from torchvision.transforms import InterpolationMode
 from torchvision.transforms.functional import pil_to_tensor
 from torchvision.transforms.v2.functional import resize
 
-from preludelm.video import VideoBatch, open_jpeg, video_size
+from streamsgl.video import VideoBatch, open_jpeg, video_size
 
 
 def encode_batch(processor, batch, ids, pad):
@@ -53,7 +53,7 @@ def encode_batch(processor, batch, ids, pad):
     return out, offsets, data
 
 
-class PreludeProcessor(QwenVLImageProcessor):
+class StreamSGLProcessor(QwenVLImageProcessor):
     models = (Qwen4ExpForConditionalGeneration,)
 
     async def _process_mm_data_uncached(
