@@ -1,6 +1,6 @@
 # 📊 Benchmarking StreamSGL
 
-Start one Qwen4 replica and configure the client as in the [quick start](../README.md). Both benchmarks exercise real model inference. No dataset, application parser or application-specific prompt is required.
+Start one Qwen4 replica and configure the client as in the [quick start](../docs/guide.md). Both benchmarks exercise real model inference. No dataset, application parser or application-specific prompt is required.
 
 ## 📝 Token streams
 

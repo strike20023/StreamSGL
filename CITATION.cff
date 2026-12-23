@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "Please cite StreamSGL if you use this software or the accompanying research materials."
+title: "StreamSGL: Efficient Streaming Video Prefill on SGLang"
+type: software
+authors:
+  - family-names: "Huang"
+    given-names: "Zhe"
+    affiliation: "Independent Researcher"
+repository-code: "https://github.com/strike20023/StreamSGL"
+license: Apache-2.0

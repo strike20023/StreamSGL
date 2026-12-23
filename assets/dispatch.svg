@@ -1,0 +1,244 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="864" height="480" viewBox="0 0 864 480" font-family="Liberation Sans, Arial, sans-serif" role="img" aria-labelledby="title desc">
+<title id="title">Selecting visual inputs when appending pair D</title>
+<desc id="desc">A and B arrive together, followed by C, then D. The language prefix covers A through C. A shared object for A and B triggers a joint lookup. On a miss the encoder receives A through D. With a separate object per pair, the scheduler selects only D by token overlap.</desc>
+<defs>
+  <linearGradient id="sky" x1="0%" y1="0%" x2="0%" y2="100%">
+    <stop offset="0" stop-color="#58b7d7"/><stop offset=".51" stop-color="#b8e3e2"/><stop offset=".8" stop-color="#ffdd9a"/>
+  </linearGradient>
+  <clipPath id="frame"><rect width="98" height="84" rx="3"/></clipPath>
+  <g id="mountains">
+    <rect width="98" height="84" fill="url(#sky)"/>
+    <circle cx="75" cy="36" r="11" fill="#fff9db"/>
+    <path d="M-2 24H26Q25 21 18 21Q13 13 6 20H-2M56 15H91Q90 12 78 12Q75 7 67 12H60Z" fill="#e0f5f4"/>
+    <path d="M0 52L16 37L25 45L38 36L63 55L89 33L98 42V84H0Z" fill="#739aa9"/>
+    <path d="M0 45L10 39L20 49L27 44L53 61L68 48L78 55L90 46L98 50V84H0Z" fill="#3a758d"/>
+    <path d="M0 60L15 55L34 64L52 68L72 56L80 59L98 52V84H0Z" fill="#15506c"/>
+    <path d="M0 72Q18 66 39 74Q60 80 98 62V84H0Z" fill="#102f49"/>
+    <path d="M0 84V69L7 68L10 58L13 69H17L21 62L24 70L35 78L76 75L80 66L82 72L87 60L91 70L96 54L100 71V84" fill="#102f49"/>
+  </g>
+  <g id="balloon">
+    <path d="M-5 14L-2 21H2L5 14Z" fill="none" stroke="#542c28" stroke-width="1.15"/>
+    <path d="M-3 20H3L2.3 24H-2.3Z" fill="#51242a"/>
+    <path d="M-4 16C-8 11 -14 6 -14 -1A14 14 0 0 1 14 -1C14 6 8 11 4 16Z" fill="#c13d23"/>
+    <path d="M-4 15C-17 0 -11 -15 0 -15C11 -15 14 0 3 15Z" fill="#ff742f"/>
+    <path d="M-1 15C-7 2 -7 -14.6 0 -15C5 -14 6 0 1 15Z" fill="#ffe1a1"/>
+    <path d="M-4 14H4L3 17H-3Z" fill="#9a2820"/>
+  </g>
+</defs>
+<rect width="864" height="480" fill="#fff"/>
+<g id="video">
+<g id="pair-A" transform="translate(2 1)">
+<rect x="0" y="0" width="206" height="108" rx="6" fill="#11283e" />
+<rect x="6" y="3" width="7" height="5" rx="1" fill="#fff" />
+<rect x="6" y="100" width="7" height="5" rx="1" fill="#fff" />
+<rect x="23" y="3" width="7" height="5" rx="1" fill="#fff" />
+<rect x="23" y="100" width="7" height="5" rx="1" fill="#fff" />
+<rect x="40" y="3" width="7" height="5" rx="1" fill="#fff" />
+<rect x="40" y="100" width="7" height="5" rx="1" fill="#fff" />
+<rect x="57" y="3" width="7" height="5" rx="1" fill="#fff" />
+<rect x="57" y="100" width="7" height="5" rx="1" fill="#fff" />
+<rect x="74" y="3" width="7" height="5" rx="1" fill="#fff" />
+<rect x="74" y="100" width="7" height="5" rx="1" fill="#fff" />
+<rect x="91" y="3" width="7" height="5" rx="1" fill="#fff" />
+<rect x="91" y="100" width="7" height="5" rx="1" fill="#fff" />
+<rect x="108" y="3" width="7" height="5" rx="1" fill="#fff" />
+<rect x="108" y="100" width="7" height="5" rx="1" fill="#fff" />
+<rect x="125" y="3" width="7" height="5" rx="1" fill="#fff" />
+<rect x="125" y="100" width="7" height="5" rx="1" fill="#fff" />
+<rect x="142" y="3" width="7" height="5" rx="1" fill="#fff" />
+<rect x="142" y="100" width="7" height="5" rx="1" fill="#fff" />
+<rect x="159" y="3" width="7" height="5" rx="1" fill="#fff" />
+<rect x="159" y="100" width="7" height="5" rx="1" fill="#fff" />
+<rect x="176" y="3" width="7" height="5" rx="1" fill="#fff" />
+<rect x="176" y="100" width="7" height="5" rx="1" fill="#fff" />
+<rect x="193" y="3" width="7" height="5" rx="1" fill="#fff" />
+<rect x="193" y="100" width="7" height="5" rx="1" fill="#fff" />
+<g transform="translate(4 12)" clip-path="url(#frame)"><use xlink:href="#mountains"/><use xlink:href="#balloon" transform="translate(17 53)"/></g>
+<g transform="translate(104 12)" clip-path="url(#frame)"><use xlink:href="#mountains"/><use xlink:href="#balloon" transform="translate(26 46)"/></g>
+</g>
+<text x="105" y="148" font-weight="700" font-size="35" fill="#11283e" text-anchor="middle" >A</text>
+<path d="M4 136L79 136" stroke="#91a6b5" stroke-width="2.5" fill="none" />
+<path d="M131 136L206 136" stroke="#91a6b5" stroke-width="2.5" fill="none" />
+<g id="pair-B" transform="translate(220 1)">
+<rect x="0" y="0" width="206" height="108" rx="6" fill="#11283e" />
+<rect x="6" y="3" width="7" height="5" rx="1" fill="#fff" />
+<rect x="6" y="100" width="7" height="5" rx="1" fill="#fff" />
+<rect x="23" y="3" width="7" height="5" rx="1" fill="#fff" />
+<rect x="23" y="100" width="7" height="5" rx="1" fill="#fff" />
+<rect x="40" y="3" width="7" height="5" rx="1" fill="#fff" />
+<rect x="40" y="100" width="7" height="5" rx="1" fill="#fff" />
+<rect x="57" y="3" width="7" height="5" rx="1" fill="#fff" />
+<rect x="57" y="100" width="7" height="5" rx="1" fill="#fff" />
+<rect x="74" y="3" width="7" height="5" rx="1" fill="#fff" />
+<rect x="74" y="100" width="7" height="5" rx="1" fill="#fff" />
+<rect x="91" y="3" width="7" height="5" rx="1" fill="#fff" />
+<rect x="91" y="100" width="7" height="5" rx="1" fill="#fff" />
+<rect x="108" y="3" width="7" height="5" rx="1" fill="#fff" />
+<rect x="108" y="100" width="7" height="5" rx="1" fill="#fff" />
+<rect x="125" y="3" width="7" height="5" rx="1" fill="#fff" />
+<rect x="125" y="100" width="7" height="5" rx="1" fill="#fff" />
+<rect x="142" y="3" width="7" height="5" rx="1" fill="#fff" />
+<rect x="142" y="100" width="7" height="5" rx="1" fill="#fff" />
+<rect x="159" y="3" width="7" height="5" rx="1" fill="#fff" />
+<rect x="159" y="100" width="7" height="5" rx="1" fill="#fff" />
+<rect x="176" y="3" width="7" height="5" rx="1" fill="#fff" />
+<rect x="176" y="100" width="7" height="5" rx="1" fill="#fff" />
+<rect x="193" y="3" width="7" height="5" rx="1" fill="#fff" />
+<rect x="193" y="100" width="7" height="5" rx="1" fill="#fff" />
+<g transform="translate(4 12)" clip-path="url(#frame)"><use xlink:href="#mountains"/><use xlink:href="#balloon" transform="translate(35 38)"/></g>
+<g transform="translate(104 12)" clip-path="url(#frame)"><use xlink:href="#mountains"/><use xlink:href="#balloon" transform="translate(44 31)"/></g>
+</g>
+<text x="323" y="148" font-weight="700" font-size="35" fill="#11283e" text-anchor="middle" >B</text>
+<path d="M222 136L297 136" stroke="#91a6b5" stroke-width="2.5" fill="none" />
+<path d="M349 136L424 136" stroke="#91a6b5" stroke-width="2.5" fill="none" />
+<g id="pair-C" transform="translate(438 1)">
+<rect x="0" y="0" width="206" height="108" rx="6" fill="#11283e" />
+<rect x="6" y="3" width="7" height="5" rx="1" fill="#fff" />
+<rect x="6" y="100" width="7" height="5" rx="1" fill="#fff" />
+<rect x="23" y="3" width="7" height="5" rx="1" fill="#fff" />
+<rect x="23" y="100" width="7" height="5" rx="1" fill="#fff" />
+<rect x="40" y="3" width="7" height="5" rx="1" fill="#fff" />
+<rect x="40" y="100" width="7" height="5" rx="1" fill="#fff" />
+<rect x="57" y="3" width="7" height="5" rx="1" fill="#fff" />
+<rect x="57" y="100" width="7" height="5" rx="1" fill="#fff" />
+<rect x="74" y="3" width="7" height="5" rx="1" fill="#fff" />
+<rect x="74" y="100" width="7" height="5" rx="1" fill="#fff" />
+<rect x="91" y="3" width="7" height="5" rx="1" fill="#fff" />
+<rect x="91" y="100" width="7" height="5" rx="1" fill="#fff" />
+<rect x="108" y="3" width="7" height="5" rx="1" fill="#fff" />
+<rect x="108" y="100" width="7" height="5" rx="1" fill="#fff" />
+<rect x="125" y="3" width="7" height="5" rx="1" fill="#fff" />
+<rect x="125" y="100" width="7" height="5" rx="1" fill="#fff" />
+<rect x="142" y="3" width="7" height="5" rx="1" fill="#fff" />
+<rect x="142" y="100" width="7" height="5" rx="1" fill="#fff" />
+<rect x="159" y="3" width="7" height="5" rx="1" fill="#fff" />
+<rect x="159" y="100" width="7" height="5" rx="1" fill="#fff" />
+<rect x="176" y="3" width="7" height="5" rx="1" fill="#fff" />
+<rect x="176" y="100" width="7" height="5" rx="1" fill="#fff" />
+<rect x="193" y="3" width="7" height="5" rx="1" fill="#fff" />
+<rect x="193" y="100" width="7" height="5" rx="1" fill="#fff" />
+<g transform="translate(4 12)" clip-path="url(#frame)"><use xlink:href="#mountains"/><use xlink:href="#balloon" transform="translate(53 27)"/></g>
+<g transform="translate(104 12)" clip-path="url(#frame)"><use xlink:href="#mountains"/><use xlink:href="#balloon" transform="translate(62 25)"/></g>
+</g>
+<text x="541" y="148" font-weight="700" font-size="35" fill="#11283e" text-anchor="middle" >C</text>
+<path d="M440 136L515 136" stroke="#91a6b5" stroke-width="2.5" fill="none" />
+<path d="M567 136L642 136" stroke="#91a6b5" stroke-width="2.5" fill="none" />
+<g id="pair-D" transform="translate(656 1)">
+<rect x="0" y="0" width="206" height="108" rx="6" fill="#11283e" />
+<rect x="6" y="3" width="7" height="5" rx="1" fill="#fff" />
+<rect x="6" y="100" width="7" height="5" rx="1" fill="#fff" />
+<rect x="23" y="3" width="7" height="5" rx="1" fill="#fff" />
+<rect x="23" y="100" width="7" height="5" rx="1" fill="#fff" />
+<rect x="40" y="3" width="7" height="5" rx="1" fill="#fff" />
+<rect x="40" y="100" width="7" height="5" rx="1" fill="#fff" />
+<rect x="57" y="3" width="7" height="5" rx="1" fill="#fff" />
+<rect x="57" y="100" width="7" height="5" rx="1" fill="#fff" />
+<rect x="74" y="3" width="7" height="5" rx="1" fill="#fff" />
+<rect x="74" y="100" width="7" height="5" rx="1" fill="#fff" />
+<rect x="91" y="3" width="7" height="5" rx="1" fill="#fff" />
+<rect x="91" y="100" width="7" height="5" rx="1" fill="#fff" />
+<rect x="108" y="3" width="7" height="5" rx="1" fill="#fff" />
+<rect x="108" y="100" width="7" height="5" rx="1" fill="#fff" />
+<rect x="125" y="3" width="7" height="5" rx="1" fill="#fff" />
+<rect x="125" y="100" width="7" height="5" rx="1" fill="#fff" />
+<rect x="142" y="3" width="7" height="5" rx="1" fill="#fff" />
+<rect x="142" y="100" width="7" height="5" rx="1" fill="#fff" />
+<rect x="159" y="3" width="7" height="5" rx="1" fill="#fff" />
+<rect x="159" y="100" width="7" height="5" rx="1" fill="#fff" />
+<rect x="176" y="3" width="7" height="5" rx="1" fill="#fff" />
+<rect x="176" y="100" width="7" height="5" rx="1" fill="#fff" />
+<rect x="193" y="3" width="7" height="5" rx="1" fill="#fff" />
+<rect x="193" y="100" width="7" height="5" rx="1" fill="#fff" />
+<g transform="translate(4 12)" clip-path="url(#frame)"><use xlink:href="#mountains"/><use xlink:href="#balloon" transform="translate(71 21)"/></g>
+<g transform="translate(104 12)" clip-path="url(#frame)"><use xlink:href="#mountains"/><use xlink:href="#balloon" transform="translate(80 18)"/></g>
+</g>
+<text x="759" y="148" font-weight="700" font-size="35" fill="#006c54" text-anchor="middle" >D</text>
+<path d="M658 136L733 136" stroke="#91a6b5" stroke-width="2.5" fill="none" />
+<path d="M785 136L860 136" stroke="#91a6b5" stroke-width="2.5" fill="none" />
+</g>
+<rect x="2" y="163" width="642" height="53" rx="5" fill="#e4ecf3" />
+<rect x="656" y="163" width="206" height="53" rx="5" fill="#d6f2e7" />
+<text x="323" y="201" font-weight="700" font-size="33" fill="#244465" text-anchor="middle" >Cached language prefix</text>
+<text x="759" y="201" font-weight="700" font-size="33" fill="#006c54" text-anchor="middle" >New span</text>
+<g id="dispatch-on-visual-cache-miss">
+<text x="1" y="271" font-weight="700" font-size="32" fill="#435970" text-anchor="start" >Layout</text>
+<text x="303" y="271" font-weight="700" font-size="32" fill="#435970" text-anchor="middle" >Objects</text>
+<text x="529" y="271" font-weight="700" font-size="32" fill="#435970" text-anchor="middle" >Selection</text>
+<text x="749" y="271" font-weight="700" font-size="32" fill="#435970" text-anchor="middle" >Encoder input</text>
+<path d="M2 287L862 287" stroke="#94aabd" stroke-width="2.5" fill="none" />
+<path d="M2 384L862 384" stroke="#c9d5df" stroke-width="2" fill="none" />
+<g id="Grouped">
+<text x="1" y="348" font-weight="700" font-size="36" fill="#11283e" text-anchor="start" >Grouped</text>
+<rect x="197" y="306" width="103" height="60" rx="6" fill="#244465" />
+<text x="221" y="348" font-weight="700" font-size="35" fill="#fff" text-anchor="middle" >A</text>
+<text x="276" y="348" font-weight="700" font-size="35" fill="#fff" text-anchor="middle" >B</text>
+<rect x="307" y="306" width="48" height="60" rx="6" fill="#244465" />
+<text x="331" y="348" font-weight="700" font-size="35" fill="#fff" text-anchor="middle" >C</text>
+<rect x="362" y="306" width="48" height="60" rx="6" fill="#006c54" />
+<text x="386" y="348" font-weight="700" font-size="35" fill="#fff" text-anchor="middle" >D</text>
+<text x="528" y="334" font-weight="400" font-size="32" fill="#ae301e" text-anchor="middle" >Joint key</text>
+<path d="M435 353 H608" fill="none" stroke="#ae301e" stroke-width="4.5"/><path d="M624 353l-24 -11v22Z" fill="#ae301e"/>
+<clipPath id="hatchA"><rect x="643" y="306" width="48" height="60" rx="6"/></clipPath>
+<rect x="643" y="306" width="48" height="60" rx="6" fill="#fff0e9" />
+<g clip-path="url(#hatchA)">
+<path d="M583 366L643 306" stroke="#f6b7a6" stroke-width="3" fill="none" />
+<path d="M595 366L655 306" stroke="#f6b7a6" stroke-width="3" fill="none" />
+<path d="M607 366L667 306" stroke="#f6b7a6" stroke-width="3" fill="none" />
+<path d="M619 366L679 306" stroke="#f6b7a6" stroke-width="3" fill="none" />
+<path d="M631 366L691 306" stroke="#f6b7a6" stroke-width="3" fill="none" />
+<path d="M643 366L703 306" stroke="#f6b7a6" stroke-width="3" fill="none" />
+<path d="M655 366L715 306" stroke="#f6b7a6" stroke-width="3" fill="none" />
+<path d="M667 366L727 306" stroke="#f6b7a6" stroke-width="3" fill="none" />
+<path d="M679 366L739 306" stroke="#f6b7a6" stroke-width="3" fill="none" />
+</g>
+<rect x="643" y="306" width="48" height="60" rx="6" fill="none" stroke="#ae301e" stroke-width="2.7"/>
+<text x="667" y="348" font-weight="700" font-size="35" fill="#ae301e" text-anchor="middle" >A</text>
+<clipPath id="hatchB"><rect x="698" y="306" width="48" height="60" rx="6"/></clipPath>
+<rect x="698" y="306" width="48" height="60" rx="6" fill="#fff0e9" />
+<g clip-path="url(#hatchB)">
+<path d="M638 366L698 306" stroke="#f6b7a6" stroke-width="3" fill="none" />
+<path d="M650 366L710 306" stroke="#f6b7a6" stroke-width="3" fill="none" />
+<path d="M662 366L722 306" stroke="#f6b7a6" stroke-width="3" fill="none" />
+<path d="M674 366L734 306" stroke="#f6b7a6" stroke-width="3" fill="none" />
+<path d="M686 366L746 306" stroke="#f6b7a6" stroke-width="3" fill="none" />
+<path d="M698 366L758 306" stroke="#f6b7a6" stroke-width="3" fill="none" />
+<path d="M710 366L770 306" stroke="#f6b7a6" stroke-width="3" fill="none" />
+<path d="M722 366L782 306" stroke="#f6b7a6" stroke-width="3" fill="none" />
+<path d="M734 366L794 306" stroke="#f6b7a6" stroke-width="3" fill="none" />
+</g>
+<rect x="698" y="306" width="48" height="60" rx="6" fill="none" stroke="#ae301e" stroke-width="2.7"/>
+<text x="722" y="348" font-weight="700" font-size="35" fill="#ae301e" text-anchor="middle" >B</text>
+<clipPath id="hatchC"><rect x="753" y="306" width="48" height="60" rx="6"/></clipPath>
+<rect x="753" y="306" width="48" height="60" rx="6" fill="#fff0e9" />
+<g clip-path="url(#hatchC)">
+<path d="M693 366L753 306" stroke="#f6b7a6" stroke-width="3" fill="none" />
+<path d="M705 366L765 306" stroke="#f6b7a6" stroke-width="3" fill="none" />
+<path d="M717 366L777 306" stroke="#f6b7a6" stroke-width="3" fill="none" />
+<path d="M729 366L789 306" stroke="#f6b7a6" stroke-width="3" fill="none" />
+<path d="M741 366L801 306" stroke="#f6b7a6" stroke-width="3" fill="none" />
+<path d="M753 366L813 306" stroke="#f6b7a6" stroke-width="3" fill="none" />
+<path d="M765 366L825 306" stroke="#f6b7a6" stroke-width="3" fill="none" />
+<path d="M777 366L837 306" stroke="#f6b7a6" stroke-width="3" fill="none" />
+<path d="M789 366L849 306" stroke="#f6b7a6" stroke-width="3" fill="none" />
+</g>
+<rect x="753" y="306" width="48" height="60" rx="6" fill="none" stroke="#ae301e" stroke-width="2.7"/>
+<text x="777" y="348" font-weight="700" font-size="35" fill="#ae301e" text-anchor="middle" >C</text>
+<rect x="808" y="306" width="48" height="60" rx="6" fill="#006c54" />
+<text x="832" y="348" font-weight="700" font-size="35" fill="#fff" text-anchor="middle" >D</text>
+</g>
+<g id="Split">
+<text x="1" y="446" font-weight="700" font-size="36" fill="#006c54" text-anchor="start" >Split</text>
+<rect x="197" y="404" width="48" height="60" rx="6" fill="#eef1f4" stroke="#b4bec7" stroke-width="2.4" stroke-dasharray="6 5"/>
+<text x="221" y="446" font-weight="700" font-size="35" fill="#747f8c" text-anchor="middle" >A</text>
+<rect x="252" y="404" width="48" height="60" rx="6" fill="#eef1f4" stroke="#b4bec7" stroke-width="2.4" stroke-dasharray="6 5"/>
+<text x="276" y="446" font-weight="700" font-size="35" fill="#747f8c" text-anchor="middle" >B</text>
+<rect x="307" y="404" width="48" height="60" rx="6" fill="#eef1f4" stroke="#b4bec7" stroke-width="2.4" stroke-dasharray="6 5"/>
+<text x="331" y="446" font-weight="700" font-size="35" fill="#747f8c" text-anchor="middle" >C</text>
+<rect x="362" y="404" width="48" height="60" rx="6" fill="#006c54" />
+<text x="386" y="446" font-weight="700" font-size="35" fill="#fff" text-anchor="middle" >D</text>
+<text x="528" y="432" font-weight="400" font-size="32" fill="#006c54" text-anchor="middle" >Overlap</text>
+<path d="M435 451 H608" fill="none" stroke="#006c54" stroke-width="4.5"/><path d="M624 451l-24 -11v22Z" fill="#006c54"/>
+<rect x="725" y="404" width="48" height="60" rx="6" fill="#006c54" />
+<text x="749" y="446" font-weight="700" font-size="35" fill="#fff" text-anchor="middle" >D</text>
+</g>
+</g></svg>
